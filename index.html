@@ -423,8 +423,10 @@
       </div>
       <div class="about-grid">
         <div class="about-text reveal">
-          <p>I am Manoj Kumar Athukuri, an MEng graduate in Electrical Engineering from the University of Cincinnati, looking for a full-time role in Design Verification, DFT, and FPGA Design. My capstone FIREFOX took a 4-bit dual-mode FIFO from Verilog RTL to GDSII — synthesis, scan DFT, place-and-route, and timing closure — with a SystemVerilog/UVM testbench that reached 100% functional and 98% code coverage.</p>
-          <p>I work across the full hardware flow: RTL design in Verilog and SystemVerilog, UVM verification with functional coverage, Cadence and Synopsys ASIC tools, and FPGA prototyping on Vivado and Quartus. I care about designs that are proven correct, not just written.</p>
+          <p>I am Manoj Kumar Athukuri, an MEng graduate in Electrical Engineering from the University of Cincinnati, looking for a full-time role in Design Verification, DFT, and FPGA Design.</p>
+          <p>A quick look at my work: FIREFOX — 4-BIT DUAL-MODE FIFO, RTL TO GDSII: I took a 4-bit dual-mode FIFO from Verilog RTL to GDSII in a 250 × 249.66 µm core. I verified it with a SystemVerilog/UVM testbench (driver, monitor, scoreboard; constrained-random and directed tests; SVA checks), achieving 100% functional coverage and 98% code coverage in Cadence Xcelium. I synthesised it with Cadence Genus at 555.56 MHz and closed post-route timing with Cadence Innovus at 476.19 MHz (+3 ps setup slack, +39 ps hold slack). For testability, I inserted a five-chain scan DFT architecture and completed STA and DRC/LVS checks. Skills I used: Verilog, SystemVerilog, UVM, SVA, Cadence Xcelium, Genus, Innovus, STA, ATPG, and five-chain scan DFT.</p>
+          <p>ASYNCHRONOUS FIFO AND 16-BIT NCL ADDER: I designed an 8-bit, 16-deep asynchronous FIFO across two clock domains, using Gray-code pointers and 2-flop synchronizers for safe clock-domain crossing. I also designed a 16-bit asynchronous ripple-carry adder using Null Convention Logic in structural VHDL, with TH33, TH14, and TH23 threshold gates and dual-rail data encoding, for hazard-free operation without a global clock. I synthesized it on an Intel/Altera Cyclone V FPGA on the DE10-Standard board, and verified it on the board using switches, push buttons, and seven-segment displays. It used about 10% less area than a conventional design. Skills I used: Verilog, VHDL, Null Convention Logic (NCL), and Intel Quartus Prime.</p>
+          <p>I am open to on-site, hybrid, and remote roles anywhere in the USA and willing to relocate. Reach me at manojkumarathukuri0609@gmail.com.</p>
         </div>
         <div class="info-stack">
           <div class="info-card reveal"><div class="info-label">Based In</div><div class="info-value">Cincinnati, Ohio</div></div>
@@ -460,10 +462,10 @@
           <li>UART</li><li>SPI</li><li>I2C</li>
         </ul></div>
         <div class="card skill-card reveal"><h3>Tools &amp; Physical Design</h3><ul>
-          <li>Cadence Xcelium</li><li>Cadence Genus</li><li>Cadence Innovus</li><li>Synopsys Design Compiler</li><li>ModelSim</li><li>RTL-to-GDSII flow</li><li>Timing closure</li><li>Logic synthesis</li><li>FSM design</li><li>FIFO &amp; CDC design</li>
+          <li>Cadence Xcelium</li><li>Cadence Genus</li><li>Cadence Innovus</li><li>Synopsys Design Compiler</li><li>ModelSim</li><li>RTL-to-GDSII flow</li><li>Timing closure</li><li>Logic synthesis</li><li>FSM design</li><li>FIFO &amp; CDC design</li><li>Tcl scripting</li>
         </ul></div>
         <div class="card skill-card reveal"><h3>Currently Learning</h3><ul>
-          <li>SVA assertions</li><li>AXI protocol</li><li>PCIe basics</li><li>Formal verification</li><li>MBIST</li><li>JTAG</li><li>Tcl scripting</li><li>Perl scripting</li><li>Artix-7</li>
+          <li>SVA assertions</li><li>AXI protocol</li><li>PCIe basics</li><li>Formal verification</li><li>MBIST</li><li>JTAG</li><li>Perl scripting</li><li>Artix-7</li>
         </ul></div>
       </div>
     </div>
@@ -575,28 +577,19 @@
           <p>Arduino flood detection system recognized as a best project.</p>
         </div>
         <div class="card award-card reveal">
+          <div class="award-glyph" aria-hidden="true">🤖</div>
+          <h3>Robotic Process Automation (RPA) Developer Foundation</h3>
+          <div class="award-issuer">UiPath · Sep 2022</div>
+        </div>
+        <div class="card award-card reveal">
           <div class="award-glyph" aria-hidden="true">📋</div>
-          <h3>Project Management Certificate</h3>
-          <div class="award-issuer">IBM · Aug 2023</div>
-          <p>Project planning, execution, and stakeholder management.</p>
+          <h3>Project Management Foundations</h3>
+          <div class="award-issuer">LinkedIn · Aug 2023</div>
         </div>
         <div class="card award-card reveal">
           <div class="award-glyph" aria-hidden="true">🐍</div>
-          <h3>Python Programming</h3>
-          <div class="award-issuer">Open Weaver · 2023</div>
-          <p>Python programming certification.</p>
-        </div>
-        <div class="card award-card reveal">
-          <div class="award-glyph" aria-hidden="true">🌐</div>
-          <h3>IoT Foundations</h3>
-          <div class="award-issuer">2023</div>
-          <p>Internet of Things fundamentals and applications.</p>
-        </div>
-        <div class="card award-card reveal">
-          <div class="award-glyph" aria-hidden="true">🤖</div>
-          <h3>RPA Workshop</h3>
-          <div class="award-issuer">GITAM · Sep 2022</div>
-          <p>Robotic process automation workshop.</p>
+          <h3>Programming for Everybody (Getting Started with Python)</h3>
+          <div class="award-issuer">Coursera · Jan 2023</div>
         </div>
       </div>
     </div>
@@ -651,8 +644,8 @@
           <li><strong>DFT:</strong> Scan insertion, 5-chain scan DFT, ATPG, Stuck-at fault coverage</li>
           <li><strong>FPGA:</strong> Vivado flow, Quartus Prime, Cyclone V (DE10-Standard), FPGA prototyping</li>
           <li><strong>Protocols:</strong> UART, SPI, I2C</li>
-          <li><strong>Tools &amp; Physical Design:</strong> Cadence Xcelium, Cadence Genus, Cadence Innovus, Synopsys Design Compiler, ModelSim, RTL-to-GDSII flow, Timing closure, Logic synthesis, FSM design, FIFO &amp; CDC design</li>
-          <li><strong>Currently Learning:</strong> SVA assertions, AXI protocol, PCIe basics, Formal verification, MBIST, JTAG, Tcl scripting, Perl scripting, Artix-7</li>
+          <li><strong>Tools &amp; Physical Design:</strong> Cadence Xcelium, Cadence Genus, Cadence Innovus, Synopsys Design Compiler, ModelSim, RTL-to-GDSII flow, Timing closure, Logic synthesis, FSM design, FIFO &amp; CDC design, Tcl scripting</li>
+          <li><strong>Currently Learning:</strong> SVA assertions, AXI protocol, PCIe basics, Formal verification, MBIST, JTAG, Perl scripting, Artix-7</li>
         </ul>
 
         <h4>Experience</h4>
@@ -670,18 +663,18 @@
         </ul>
 
         <h4>Projects</h4>
-        <div class="r-head"><span class="r-title">FIREFOX — 4-Bit Dual-Mode FIFO, RTL to GDSII (Main Project)</span><span class="r-date">University of Cincinnati · Aug–Dec 2024</span></div>
+        <div class="r-head"><span class="r-title">FIREFOX — 4-Bit Dual-Mode FIFO, RTL to GDSII (Main Project)</span><span class="r-date">University of Cincinnati · Jan–Apr 2025</span></div>
         <ul>
           <li>Synthesis at 1.8 ns (555.56 MHz) with Cadence Genus; post-route closure at 2.1 ns (476.19 MHz), +3 ps setup / +39 ps hold slack</li>
           <li>Core area 250 × 249.66 µm at depth N=512; five scan chains and a 12-bit debug bus for DFT</li>
           <li>SystemVerilog/UVM testbench with SVA: 100% functional and 98% code coverage</li>
         </ul>
-        <div class="r-head"><span class="r-title">16-Bit NCL Adder on Cyclone V FPGA (Main Project)</span><span class="r-date">University of Cincinnati · Jan–Apr 2025</span></div>
+        <div class="r-head"><span class="r-title">16-Bit NCL Adder on Cyclone V FPGA (Main Project)</span><span class="r-date">University of Cincinnati · Feb–Apr 2025</span></div>
         <ul>
           <li>Delay-insensitive Null Convention Logic adder with dual-rail encoding, fitted with Quartus Prime</li>
           <li>Verified on hardware on the Intel Cyclone V DE10-Standard board</li>
         </ul>
-        <div class="r-head"><span class="r-title">Asynchronous FIFO — CDC Design &amp; Verification (Side Project)</span><span class="r-date">University of Cincinnati · Jan–Mar 2025</span></div>
+        <div class="r-head"><span class="r-title">Asynchronous FIFO — CDC Design &amp; Verification (Side Project)</span><span class="r-date">University of Cincinnati · Sep–Dec 2024</span></div>
         <ul>
           <li>Depth-128 × 32-bit FIFO across 100 MHz write / 125 MHz read domains; Gray-code pointers through 2-flop synchronizers</li>
           <li>Queue scoreboard and Gray-code monitor: 25,480 reads checked, 0 errors, 12/12 coverage bins across 10 seeds</li>
@@ -695,8 +688,9 @@
         <h4>Awards &amp; Certificates</h4>
         <ul>
           <li>Best Project Award, GITAM (Feb 2024)</li>
-          <li>Project Management Certificate, IBM (Aug 2023)</li>
-          <li>Python Programming, Open Weaver (2023) · IoT Foundations (2023) · RPA Workshop, GITAM (Sep 2022)</li>
+          <li>Robotic Process Automation (RPA) Developer Foundation, UiPath (Sep 2022)</li>
+          <li>Project Management Foundations, LinkedIn (Aug 2023)</li>
+          <li>Programming for Everybody (Getting Started with Python), Coursera (Jan 2023)</li>
         </ul>
         <div style="height:28px"></div>
       </div>
@@ -716,7 +710,7 @@
   var projects = [
     {
       index:'01', category:'RTL Design', catClass:'cat-rtl', featured:true, tier:'Main Project',
-      meta:'University of Cincinnati · Aug–Dec 2024',
+      meta:'University of Cincinnati · Jan–Apr 2025',
       title:'FIREFOX — 4-Bit Dual-Mode FIFO, RTL to GDSII',
       desc:'A complete ASIC flow for a 4-bit dual-mode FIFO: Verilog RTL, synthesis, scan DFT insertion, place-and-route, and timing closure.',
       stats:[
@@ -736,7 +730,7 @@
     },
     {
       index:'02', category:'FPGA & Embedded', catClass:'cat-fpga', featured:true, tier:'Main Project',
-      meta:'University of Cincinnati · Jan–Apr 2025',
+      meta:'University of Cincinnati · Feb–Apr 2025',
       title:'16-Bit NCL Adder on Cyclone V FPGA',
       desc:'A 16-bit Null Convention Logic adder designed in Verilog, fitted with Quartus Prime, and verified on the Intel Cyclone V DE10-Standard FPGA board.',
       stats:[
@@ -750,12 +744,12 @@
         'Delay-insensitive NCL design style with dual-rail encoding',
         'Synthesized and fitted with Quartus Prime for the Cyclone V device',
         'Verified on hardware on the DE10-Standard board',
-        'University of Cincinnati · Jan–Apr 2025'
+        'University of Cincinnati · Feb–Apr 2025'
       ]
     },
     {
       index:'03', category:'Verification', catClass:'cat-verification', tier:'Side Project',
-      meta:'University of Cincinnati · Jan–Mar 2025',
+      meta:'University of Cincinnati · Sep–Dec 2024',
       title:'Asynchronous FIFO — CDC Design & Verification',
       desc:'A depth-128, 32-bit asynchronous FIFO moving data between 100 MHz write and 125 MHz read clock domains, verified with a queue scoreboard and Gray-code monitor.',
       result:'25,480 reads checked · 0 errors · 12/12 coverage bins',
@@ -765,7 +759,7 @@
         'Queue scoreboard checks every accepted write and read; full, overflow, underflow, wrap-around, concurrent traffic, and mid-traffic reset corner cases covered',
         '10-seed regression: 25,780 writes and 25,480 reads checked with 0 errors and 12/12 functional coverage bins hit on every seed',
         'Gray-code monitor reported 0 one-bit-change violations; bug injection was caught with 2,546 flagged errors',
-        'University of Cincinnati · Jan–Mar 2025'
+        'University of Cincinnati · Sep–Dec 2024'
       ]
     },
     {
