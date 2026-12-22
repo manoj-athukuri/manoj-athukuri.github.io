@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Manoj Kumar Athukuri — VLSI Design &amp; Verification Engineer. FIREFOX RTL-to-GDSII FIFO closed timing at 476.19 MHz with 100% functional and 98% code UVM coverage. RTL, DFT, and FPGA design." />
+<link rel="icon" href="data:," />
+<title>Manoj Kumar Athukuri — VLSI Design &amp; Verification Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#000000; --card:#111111; --chip:#0a0a0a; --modal:#161616;
+    --accent:#3b82f6; --accent-hover:#60a5fa;
+    --text:#f5f5f5; --muted:#999999; --secondary:#a3a3a3; --faint:#737373;
+    --border:#1f1f1f; --chip-border:#262626;
+    --glow:0 0 24px rgba(59,130,246,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:400; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:rgba(59,130,246,.35)}
+  button{font-family:inherit; cursor:pointer; min-height:2rem}
+  a{color:inherit}
+  :focus-visible{outline:2px solid #ffffff; outline-offset:3px; border-radius:6px}
+  .container{max-width:1152px; margin:0 auto; padding-left:24px; padding-right:24px}
+  .container-narrow{max-width:896px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; height:65px; z-index:60;
+    background:#000000; border-bottom:1px solid var(--border);
+  }
+  .header-inner{height:65px; display:flex; align-items:center; justify-content:flex-end}
+  nav.desktop{display:flex; gap:30px; align-items:center}
+  .nav-link{
+    background:none; border:none; padding:10px 2px; font-size:14px; font-weight:500;
+    color:var(--muted); transition:color .25s ease;
+  }
+  .nav-link:hover{color:#ffffff}
+  .nav-link.active{color:#ffffff; font-weight:600}
+  .hamburger{
+    display:none; background:none; border:none; width:44px; height:44px;
+    flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:0;
+  }
+  .hamburger span{display:block; width:24px; height:2px; background:var(--text); border-radius:2px; transition:transform .3s ease,opacity .3s ease}
+  .mobile-menu{
+    position:fixed; inset:0; z-index:55; background:#000000;
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  }
+  .mobile-menu.open{display:flex; animation:backdropIn .35s ease both}
+  .mobile-menu .nav-link{font-size:30px; font-weight:300; padding:12px 20px; color:var(--secondary)}
+  .mobile-menu .nav-link.active{color:#ffffff; font-weight:600}
+
+  /* ---------- Pages ---------- */
+  main{padding-top:65px}
+  .page{display:none}
+  .page.active{display:block; animation:pageFade .55s ease-out both}
+  @keyframes pageFade{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .page-head{padding:96px 0 8px}
+  .eyebrow{font-size:12px; font-weight:500; letter-spacing:.25em; text-transform:uppercase; color:var(--muted); margin:0 0 22px}
+  .page h1{font-size:60px; font-weight:300; line-height:1.12; margin:0 0 20px; letter-spacing:-.01em}
+  .page-intro{font-size:17px; line-height:1.65; color:var(--muted); margin:0 0 44px; max-width:640px}
+
+  .js .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease-out,transform .6s ease-out}
+  .js .reveal.in{opacity:1; transform:none}
+
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    transition:border-color .3s ease,box-shadow .3s ease;
+  }
+  .card:hover{border-color:var(--accent); box-shadow:var(--glow)}
+  .chip{
+    display:inline-flex; align-items:center; background:var(--chip); border:1px solid var(--chip-border);
+    color:var(--secondary); font-size:14px; font-weight:500; padding:8px 16px; border-radius:999px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:calc(100vh - 65px); min-height:calc(100svh - 65px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:72px 24px 96px; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; width:820px; height:820px; border-radius:50%;
+    background:radial-gradient(circle,rgba(59,130,246,.13) 0%,rgba(59,130,246,.04) 42%,transparent 68%);
+    top:50%; left:50%; transform:translate(-50%,-54%); pointer-events:none;
+  }
+  .hero > *{position:relative}
+  .hero .eyebrow{margin-bottom:30px}
+  .hero h1{font-size:clamp(48px,8.4vw,96px); font-weight:300; line-height:1.08; margin:0 0 34px; letter-spacing:-.015em}
+  .hero h1 .blue{color:var(--accent); display:block}
+  .hero-summary{font-size:20px; line-height:1.6; color:var(--muted); max-width:640px; margin:0 0 40px}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:44px; max-width:820px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:16px; justify-content:center}
+  .btn-primary{
+    background:var(--accent); color:#ffffff; border:1px solid var(--accent);
+    font-size:15px; font-weight:600; padding:14px 32px; border-radius:999px;
+    box-shadow:0 0 28px rgba(59,130,246,.45); transition:background .25s ease,box-shadow .25s ease;
+  }
+  .btn-primary:hover{background:var(--accent-hover); box-shadow:0 0 38px rgba(59,130,246,.6)}
+  .btn-outline{
+    background:transparent; color:var(--text); border:1px solid var(--chip-border);
+    font-size:15px; font-weight:500; padding:14px 32px; border-radius:999px;
+    transition:border-color .25s ease,color .25s ease;
+  }
+  .btn-outline:hover{border-color:var(--accent); color:#ffffff}
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:var(--faint); font-size:11px; font-weight:500; letter-spacing:.3em; text-transform:uppercase;
+    background:none; border:none; padding:8px 16px;
+  }
+  .scroll-cue svg{animation:cueBounce 2.2s ease-in-out infinite}
+  @keyframes cueBounce{0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)}}
+
+  /* ---------- Metrics ---------- */
+  .metrics{padding:24px 0 40px; text-align:center}
+  .gradient-rule{height:1px; max-width:420px; margin:0 auto 72px; background:linear-gradient(90deg,transparent,rgba(59,130,246,.65),transparent)}
+  .metrics .eyebrow{margin-bottom:40px}
+  .metrics-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .metric-card{padding:28px 20px; text-align:center}
+  .metric-value{font-size:40px; font-weight:300; color:#ffffff; line-height:1.15; margin-bottom:12px; white-space:nowrap}
+  .metric-label{font-size:13px; line-height:1.55; color:var(--muted)}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{text-align:center; padding:110px 24px 96px}
+  .contact h2{font-size:48px; font-weight:300; line-height:1.15; margin:0 0 24px}
+  .contact p{font-size:17px; line-height:1.65; color:var(--muted); max-width:620px; margin:0 auto 40px}
+  .contact-pills{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+  .contact-pill{
+    display:inline-flex; align-items:center; min-height:44px; background:var(--chip);
+    border:1px solid var(--chip-border); color:var(--secondary); font-size:14px; font-weight:500;
+    padding:11px 22px; border-radius:999px; text-decoration:none;
+    transition:border-color .25s ease,color .25s ease,box-shadow .25s ease;
+  }
+  a.contact-pill:hover{border-color:var(--accent); color:#ffffff; box-shadow:var(--glow)}
+  footer{border-top:1px solid var(--border); padding:34px 24px 42px; text-align:center}
+  footer p{margin:0; font-size:13px; color:var(--faint)}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:55fr 45fr; gap:56px; align-items:start; padding-bottom:24px}
+  .about-text p{font-size:17px; line-height:1.75; color:var(--secondary); margin:0 0 26px}
+  .about-text p:first-child{color:var(--text)}
+  .info-stack{display:flex; flex-direction:column; gap:14px}
+  .info-card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 26px; transition:border-color .3s ease,box-shadow .3s ease}
+  .info-card:hover{border-color:var(--accent); box-shadow:var(--glow)}
+  .info-label{font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); margin-bottom:8px}
+  .info-value{font-size:18px; font-weight:600; color:var(--text); line-height:1.4}
+  .quote-card{padding:44px 48px; margin:40px 0 8px; text-align:center}
+  .quote-card p{font-size:22px; font-weight:300; font-style:italic; line-height:1.55; color:var(--text); margin:0}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding-bottom:8px}
+  .skill-card{padding:30px 28px}
+  .skill-card h3{font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--text); margin:0 0 22px}
+  .skill-card ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px}
+  .skill-card li{font-size:15px; color:var(--secondary); display:flex; align-items:center; gap:12px; line-height:1.45}
+  .skill-card li::before{content:""; flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:var(--accent)}
+
+  /* ---------- Projects ---------- */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px}
+  .filter-pill{
+    background:var(--chip); border:1px solid var(--chip-border); color:var(--muted);
+    font-size:14px; font-weight:500; padding:10px 22px; border-radius:999px; min-height:42px;
+    transition:color .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .filter-pill:hover{color:#ffffff}
+  .filter-pill.active{color:#ffffff; border-color:var(--accent); box-shadow:var(--glow)}
+  .projects-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; padding-bottom:8px}
+  .project-card{
+    padding:28px; text-align:left; width:100%; color:inherit; display:flex; flex-direction:column;
+    font-family:inherit; animation:pageFade .45s ease-out both;
+  }
+  .project-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px}
+  .cat-pill{font-size:12px; font-weight:600; padding:5px 13px; border-radius:999px; letter-spacing:.02em}
+  .cat-rtl{color:#60a5fa; background:rgba(59,130,246,.12)}
+  .cat-verification{color:#c084fc; background:rgba(192,132,252,.11)}
+  .cat-fpga{color:#4ade80; background:rgba(74,222,128,.10)}
+  .project-pills{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .tier-pill{font-size:12px; font-weight:600; padding:5px 13px; border-radius:999px; letter-spacing:.02em; border:1px solid var(--chip-border); color:var(--muted)}
+  .tier-main{color:#ffffff; border-color:var(--accent); box-shadow:var(--glow)}
+  .project-meta{font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:-4px 0 14px}
+  .project-card--featured .project-meta{font-size:14px; margin-bottom:18px}
+  .modal-meta{font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:-4px 0 16px}
+  .project-index{font-size:14px; font-weight:500; color:var(--faint)}
+  .project-card h3{font-size:20px; font-weight:600; line-height:1.35; margin:0 0 12px; color:var(--text)}
+  .project-card .desc{font-size:15px; line-height:1.65; color:var(--muted); margin:0 0 22px; flex:1}
+  .project-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px}
+  .project-chips .chip{font-size:12px; padding:5px 12px}
+  .project-result{font-size:14px; font-weight:600; color:var(--accent); line-height:1.55; border-top:1px solid var(--border); padding-top:18px}
+  .project-card--featured{
+    grid-column:1 / -1; padding:44px; border-color:rgba(59,130,246,.45);
+    background:linear-gradient(135deg,rgba(59,130,246,.10),rgba(59,130,246,0) 55%),var(--card);
+  }
+  .project-card--featured h3{font-size:32px; max-width:760px; margin-bottom:16px}
+  .project-card--featured .desc{font-size:17px; max-width:760px; flex:none; margin-bottom:30px}
+  .featured-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    padding:28px 0; margin-bottom:30px;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  }
+  .featured-stat-value{font-size:clamp(30px,4vw,44px); font-weight:300; color:#ffffff; line-height:1.1; margin-bottom:8px; white-space:nowrap}
+  .featured-stat-label{font-size:13px; line-height:1.5; color:var(--muted)}
+  .project-card--featured .project-result{font-size:15px}
+  @media (max-width:720px){
+    .project-card--featured{padding:28px}
+    .project-card--featured h3{font-size:26px}
+    .featured-stats{grid-template-columns:1fr; gap:20px; padding:22px 0}
+  }
+
+  /* ---------- Experience ---------- */
+  .timeline{position:relative; padding-bottom:8px}
+  .timeline::before{content:""; position:absolute; left:28px; top:14px; bottom:14px; width:1px; background:var(--chip-border)}
+  .timeline-item{position:relative; padding-left:84px; margin-bottom:22px}
+  .timeline-item:last-child{margin-bottom:0}
+  .timeline-node{
+    position:absolute; left:22px; top:34px; width:14px; height:14px; border-radius:50%;
+    background:#000000; border:2px solid var(--accent); box-shadow:0 0 14px rgba(59,130,246,.55);
+  }
+  .exp-card{padding:32px 34px}
+  .exp-date{font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--faint); margin-bottom:12px}
+  .exp-role{font-size:20px; font-weight:600; color:var(--accent); margin:0 0 6px}
+  .exp-org{font-size:16px; font-weight:600; color:var(--text); margin-bottom:4px}
+  .exp-loc{font-size:13px; color:var(--faint); margin-bottom:20px}
+  .exp-card ul{list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:11px}
+  .exp-card li{font-size:15px; line-height:1.65; color:var(--secondary); padding-left:20px; position:relative}
+  .exp-card li::before{content:"–"; position:absolute; left:0; color:var(--accent)}
+  .exp-chips{display:flex; flex-wrap:wrap; gap:8px}
+  .exp-chips .chip{font-size:12px; padding:5px 12px}
+
+  /* ---------- Education ---------- */
+  .edu-stack{display:flex; flex-direction:column; gap:16px; margin-bottom:64px}
+  .edu-card{padding:34px 36px}
+  .edu-inst{font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); margin-bottom:12px}
+  .edu-degree{font-size:20px; font-weight:600; color:var(--text); margin:0 0 8px; line-height:1.4}
+  .edu-meta{font-size:13px; color:var(--faint); margin-bottom:18px}
+  .edu-focus{font-size:15px; line-height:1.7; color:var(--secondary); margin:0}
+  .focus-chips{display:flex; flex-wrap:wrap; gap:10px; padding-bottom:8px}
+
+  /* ---------- Awards ---------- */
+  .awards-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; padding-bottom:8px}
+  .award-card{padding:32px 30px}
+  .award-glyph{font-size:26px; line-height:1; margin-bottom:20px}
+  .award-card h3{font-size:19px; font-weight:600; color:var(--text); margin:0 0 8px; line-height:1.4}
+  .award-issuer{font-size:11px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--faint); margin-bottom:14px}
+  .award-card p{font-size:15px; line-height:1.65; color:var(--secondary); margin:0}
+
+  /* ---------- Modals ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.72);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-backdrop.open{display:flex; animation:backdropIn .3s ease both}
+  @keyframes backdropIn{from{opacity:0} to{opacity:1}}
+  .modal{
+    background:var(--modal); border:1px solid var(--chip-border); border-radius:16px;
+    width:100%; max-width:520px; max-height:calc(100vh - 40px); max-height:calc(100svh - 40px);
+    overflow-y:auto; padding:36px; animation:modalIn .35s ease-out both;
+  }
+  @keyframes modalIn{from{opacity:0; transform:scale(.96) translateY(10px)} to{opacity:1; transform:none}}
+  .modal .cat-pill{display:inline-block; margin-bottom:20px}
+  .modal h3{font-size:24px; font-weight:600; line-height:1.35; margin:0 0 12px}
+  .modal-result{font-size:15px; font-weight:600; color:var(--accent); line-height:1.55; margin-bottom:18px}
+  .modal-desc{font-size:15px; line-height:1.7; color:var(--secondary); margin:0 0 22px}
+  .modal-details{list-style:none; margin:0 0 26px; padding:0; display:flex; flex-direction:column; gap:11px}
+  .modal-details li{font-size:15px; line-height:1.65; color:var(--secondary); padding-left:20px; position:relative}
+  .modal-details li::before{content:"–"; position:absolute; left:0; color:var(--accent)}
+  .modal-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px}
+  .modal-chips .chip{font-size:13px; padding:7px 15px}
+  .modal-close{
+    background:none; border:none; color:var(--muted); font-size:15px; font-weight:500;
+    padding:10px 4px; min-height:44px; transition:color .25s ease;
+  }
+  .modal-close:hover{color:#ffffff}
+
+  /* Resume modal */
+  .resume-modal{max-width:720px; padding:0; overflow:hidden; display:flex; flex-direction:column}
+  .resume-scroll{overflow-y:auto; padding:40px 44px 8px}
+  .resume-sheet h3{font-size:30px; font-weight:300; margin:0 0 6px}
+  .resume-role{font-size:15px; font-weight:600; color:var(--accent); margin-bottom:6px}
+  .resume-contact{font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:28px}
+  .resume-sheet h4{font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--text); margin:28px 0 12px}
+  .resume-sheet p,.resume-sheet li{font-size:14px; line-height:1.7; color:var(--secondary)}
+  .resume-sheet p{margin:0}
+  .resume-sheet ul{margin:0; padding-left:18px}
+  .resume-sheet .r-head{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:16px}
+  .resume-sheet .r-title{font-size:15px; font-weight:600; color:var(--text)}
+  .resume-sheet .r-date{font-size:12px; color:var(--faint); letter-spacing:.08em; text-transform:uppercase; padding-top:3px}
+  .resume-actions{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+    padding:20px 44px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border-top:1px solid var(--border); background:var(--modal);
+  }
+  .resume-actions .btn-primary{padding:12px 26px; font-size:14px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .skills-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}
+    .metrics-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr; gap:40px}
+  }
+  @media (max-width:720px){
+    nav.desktop{display:none}
+    .hamburger{display:flex}
+    .page-head{padding-top:64px}
+    .page h1{font-size:40px}
+    .hero{padding-top:56px}
+    .hero-summary{font-size:17px}
+    .contact{padding:80px 24px 72px}
+    .contact h2{font-size:34px}
+    .skills-grid,.projects-grid,.awards-grid{grid-template-columns:1fr}
+    .quote-card{padding:34px 26px}
+    .quote-card p{font-size:19px}
+    .timeline::before{left:10px}
+    .timeline-item{padding-left:40px}
+    .timeline-node{left:4px; top:30px}
+    .exp-card{padding:26px 24px}
+    .edu-card{padding:28px 24px}
+    .modal{padding:28px 24px}
+    .resume-scroll{padding:32px 24px 8px}
+    .resume-actions{padding-left:24px; padding-right:24px}
+    .metric-value{font-size:32px}
+  }
+  @media (max-width:400px){
+    .metrics-grid{grid-template-columns:1fr}
+    .hero-actions{flex-direction:column; width:100%; max-width:320px}
+    .hero-actions button{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+    .js .reveal{opacity:1; transform:none}
+  }
+  @media print{
+    header,.mobile-menu,main,.contact,footer,.resume-actions{display:none !important}
+    body{background:#ffffff; color:#111111}
+    .modal-backdrop{position:static; background:none; backdrop-filter:none; padding:0}
+    .modal{background:#ffffff; border:none; max-height:none; overflow:visible; color:#111111}
+    .resume-scroll{overflow:visible; padding:0}
+    .resume-sheet p,.resume-sheet li{color:#333333}
+    .resume-sheet h4,.resume-sheet .r-title{color:#111111}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <nav class="desktop" aria-label="Primary">
+      <button class="nav-link active" data-page="home" aria-current="page">Home</button>
+      <button class="nav-link" data-page="about">About</button>
+      <button class="nav-link" data-page="skills">Skills</button>
+      <button class="nav-link" data-page="projects">Projects</button>
+      <button class="nav-link" data-page="experience">Experience</button>
+      <button class="nav-link" data-page="education">Education</button>
+      <button class="nav-link" data-page="awards">Awards</button>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-label="Menu">
+  <button class="nav-link active" data-page="home">Home</button>
+  <button class="nav-link" data-page="about">About</button>
+  <button class="nav-link" data-page="skills">Skills</button>
+  <button class="nav-link" data-page="projects">Projects</button>
+  <button class="nav-link" data-page="experience">Experience</button>
+  <button class="nav-link" data-page="education">Education</button>
+  <button class="nav-link" data-page="awards">Awards</button>
+</div>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <section class="page active" id="page-home" aria-label="Home">
+    <div class="hero">
+      <p class="eyebrow reveal">RTL · Verification · DFT · FPGA</p>
+      <h1 class="reveal">VLSI Design &amp;<span class="blue">Verification Engineer.</span></h1>
+      <p class="hero-summary reveal">Recent MEng graduate in Electrical Engineering building verified hardware — RTL-to-GDSII design, UVM testbenches, and FPGA prototyping.</p>
+      <div class="hero-chips reveal">
+        <span class="chip">SystemVerilog</span><span class="chip">UVM</span><span class="chip">Verilog</span>
+        <span class="chip">Xcelium</span><span class="chip">Vivado</span><span class="chip">Scan DFT</span><span class="chip">FPGA</span>
+      </div>
+      <div class="hero-actions reveal">
+        <button class="btn-primary" data-goto="projects">View Projects</button>
+        <button class="btn-outline" id="openResume">Download Resume</button>
+      </div>
+      <button class="scroll-cue" id="scrollCue" aria-label="Scroll to key metrics">
+        <span>Scroll</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="container metrics" id="metrics">
+      <div class="gradient-rule reveal"></div>
+      <p class="eyebrow reveal">Key Metrics</p>
+      <div class="metrics-grid">
+        <div class="card metric-card reveal"><div class="metric-value">476.19 MHz</div><div class="metric-label">Post-Route Timing Closure</div></div>
+        <div class="card metric-card reveal"><div class="metric-value">100%</div><div class="metric-label">UVM Functional Coverage</div></div>
+        <div class="card metric-card reveal"><div class="metric-value">98%</div><div class="metric-label">UVM Code Coverage</div></div>
+        <div class="card metric-card reveal"><div class="metric-value">5</div><div class="metric-label">Scan Chains in FIREFOX DFT</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="page" id="page-about" aria-label="About">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow reveal">About</p>
+        <h1 class="reveal">MEng Electrical Engineering, University of Cincinnati</h1>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I am Manoj Kumar Athukuri, an MEng graduate in Electrical Engineering from the University of Cincinnati, looking for a full-time role in Design Verification, DFT, and FPGA Design. My capstone FIREFOX took a 4-bit dual-mode FIFO from Verilog RTL to GDSII — synthesis, scan DFT, place-and-route, and timing closure — with a SystemVerilog/UVM testbench that reached 100% functional and 98% code coverage.</p>
+          <p>I work across the full hardware flow: RTL design in Verilog and SystemVerilog, UVM verification with functional coverage, Cadence and Synopsys ASIC tools, and FPGA prototyping on Vivado and Quartus. I care about designs that are proven correct, not just written.</p>
+        </div>
+        <div class="info-stack">
+          <div class="info-card reveal"><div class="info-label">Based In</div><div class="info-value">Cincinnati, Ohio</div></div>
+          <div class="info-card reveal"><div class="info-label">Education</div><div class="info-value">MEng, University of Cincinnati</div></div>
+          <div class="info-card reveal"><div class="info-label">Focus</div><div class="info-value">Design Verification · DFT · FPGA</div></div>
+          <div class="info-card reveal"><div class="info-label">Open To</div><div class="info-value">Relocation anywhere in the USA</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="page" id="page-skills" aria-label="Skills">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow reveal">Skills</p>
+        <h1 class="reveal">Tools I design and verify with.</h1>
+      </div>
+      <div class="skills-grid">
+        <div class="card skill-card reveal"><h3>Languages</h3><ul>
+          <li>Verilog</li><li>SystemVerilog</li><li>VHDL</li><li>Python</li><li>C</li><li>C++</li>
+        </ul></div>
+        <div class="card skill-card reveal"><h3>Verification</h3><ul>
+          <li>UVM testbenches</li><li>Functional coverage</li><li>Constrained-random testing</li><li>Regression debug</li>
+        </ul></div>
+        <div class="card skill-card reveal"><h3>DFT</h3><ul>
+          <li>Scan insertion</li><li>5-chain scan DFT</li><li>ATPG</li><li>Stuck-at fault coverage</li>
+        </ul></div>
+        <div class="card skill-card reveal"><h3>FPGA</h3><ul>
+          <li>Vivado flow</li><li>Quartus Prime</li><li>Cyclone V (DE10-Standard)</li><li>FPGA prototyping</li>
+        </ul></div>
+        <div class="card skill-card reveal"><h3>Protocols</h3><ul>
+          <li>UART</li><li>SPI</li><li>I2C</li>
+        </ul></div>
+        <div class="card skill-card reveal"><h3>Tools &amp; Physical Design</h3><ul>
+          <li>Cadence Xcelium</li><li>Cadence Genus</li><li>Cadence Innovus</li><li>Synopsys Design Compiler</li><li>ModelSim</li><li>RTL-to-GDSII flow</li><li>Timing closure</li><li>Logic synthesis</li><li>FSM design</li><li>FIFO &amp; CDC design</li>
+        </ul></div>
+        <div class="card skill-card reveal"><h3>Currently Learning</h3><ul>
+          <li>SVA assertions</li><li>AXI protocol</li><li>PCIe basics</li><li>Formal verification</li><li>MBIST</li><li>JTAG</li><li>Tcl scripting</li><li>Perl scripting</li><li>Artix-7</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="page" id="page-projects" aria-label="Projects">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow reveal">Projects</p>
+        <h1 class="reveal">Hardware I have built and proven.</h1>
+        <p class="page-intro reveal">FIREFOX is my main project. The Cyclone V FPGA adder is also a main project; the asynchronous FIFO verification and the floating-point multiplier are side projects. Click any card for details.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter-pill active" data-filter="All">All (4)</button>
+        <button class="filter-pill" data-filter="RTL Design">RTL Design (2)</button>
+        <button class="filter-pill" data-filter="Verification">Verification (1)</button>
+        <button class="filter-pill" data-filter="FPGA &amp; Embedded">FPGA &amp; Embedded (1)</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="page" id="page-experience" aria-label="Experience">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow reveal">Experience</p>
+        <h1 class="reveal">Where I have worked.</h1>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-node"></div>
+          <div class="card exp-card">
+            <div class="exp-date">Nov 2025 — Present</div>
+            <h3 class="exp-role">Design Engineer (Contract)</h3>
+            <div class="exp-org">Wesco</div>
+            <div class="exp-loc">Hybrid</div>
+            <ul>
+              <li>Perform functional verification, simulation, and debugging of hardware designs; develop test plans and validation procedures.</li>
+              <li>Develop Python and C scripts to automate hardware testing, engineering data analysis, and validation workflows.</li>
+              <li>Analyze signal integrity, timing characteristics, and power distribution to improve hardware and system performance.</li>
+            </ul>
+            <div class="exp-chips"><span class="chip">Verification</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">Test plans</span></div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-node"></div>
+          <div class="card exp-card">
+            <div class="exp-date">Apr 2023 — Jun 2024</div>
+            <h3 class="exp-role">FPGA / ASIC RTL Design Engineer (Full-time)</h3>
+            <div class="exp-org">HCLTech</div>
+            <div class="exp-loc">India · On-site</div>
+            <ul>
+              <li>Verified RTL through simulation, waveform debugging, and regression testing; developed Verilog/SystemVerilog modules including pipelined datapaths, FSMs, and control logic.</li>
+              <li>Analyzed synthesis and timing reports to identify critical paths and improve logic implementation; supported CDC analysis and multi-clock design reviews.</li>
+              <li>Automated design checks and report processing with Python scripts; prototyped and integrated digital IP on FPGA for subsystem-level validation.</li>
+            </ul>
+            <div class="exp-chips"><span class="chip">Verilog</span><span class="chip">SystemVerilog</span><span class="chip">Vivado</span><span class="chip">Quartus</span><span class="chip">ModelSim</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section class="page" id="page-education" aria-label="Education">
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow reveal">Education</p>
+        <h1 class="reveal">Where I studied.</h1>
+      </div>
+      <div class="edu-stack">
+        <div class="card edu-card reveal">
+          <div class="edu-inst">University of Cincinnati</div>
+          <h3 class="edu-degree">MEng in Electrical Engineering</h3>
+          <div class="edu-meta">Aug 2024 – Apr 2026 · Cincinnati, Ohio</div>
+          <p class="edu-focus">Focus: Digital VLSI Design · ASIC Design Flow · FPGA Prototyping · Design Verification · DFT.</p>
+        </div>
+        <div class="card edu-card reveal">
+          <div class="edu-inst">GITAM University</div>
+          <h3 class="edu-degree">BTech in Electronics and Communication Engineering</h3>
+          <div class="edu-meta">Sep 2020 – Apr 2024 · India</div>
+          <p class="edu-focus">Focus: Digital Logic Design · Microcontrollers · Embedded Systems · Signal Processing.</p>
+        </div>
+      </div>
+      <p class="eyebrow reveal">Focus Areas</p>
+      <div class="focus-chips reveal">
+        <span class="chip">SystemVerilog</span><span class="chip">UVM</span><span class="chip">RTL Design</span>
+        <span class="chip">Scan DFT</span><span class="chip">FPGA Design</span><span class="chip">ASIC Flow</span>
+        <span class="chip">CDC Design</span><span class="chip">Functional Coverage</span>
+        <span class="chip">Timing Closure</span><span class="chip">Vivado</span><span class="chip">Xcelium</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AWARDS ================= -->
+  <section class="page" id="page-awards" aria-label="Awards">
+    <div class="container container-narrow">
+      <div class="page-head">
+        <p class="eyebrow reveal">Awards</p>
+        <h1 class="reveal">Recognition and certificates.</h1>
+      </div>
+      <div class="awards-grid">
+        <div class="card award-card reveal">
+          <div class="award-glyph" aria-hidden="true">🏆</div>
+          <h3>Best Project Award</h3>
+          <div class="award-issuer">GITAM · Feb 2024</div>
+          <p>Arduino flood detection system recognized as a best project.</p>
+        </div>
+        <div class="card award-card reveal">
+          <div class="award-glyph" aria-hidden="true">📋</div>
+          <h3>Project Management Certificate</h3>
+          <div class="award-issuer">IBM · Aug 2023</div>
+          <p>Project planning, execution, and stakeholder management.</p>
+        </div>
+        <div class="card award-card reveal">
+          <div class="award-glyph" aria-hidden="true">🐍</div>
+          <h3>Python Programming</h3>
+          <div class="award-issuer">Open Weaver · 2023</div>
+          <p>Python programming certification.</p>
+        </div>
+        <div class="card award-card reveal">
+          <div class="award-glyph" aria-hidden="true">🌐</div>
+          <h3>IoT Foundations</h3>
+          <div class="award-issuer">2023</div>
+          <p>Internet of Things fundamentals and applications.</p>
+        </div>
+        <div class="card award-card reveal">
+          <div class="award-glyph" aria-hidden="true">🤖</div>
+          <h3>RPA Workshop</h3>
+          <div class="award-issuer">GITAM · Sep 2022</div>
+          <p>Robotic process automation workshop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT (every page) ================= -->
+  <section class="contact" aria-label="Contact">
+    <h2 class="reveal">Let&rsquo;s build reliable silicon.</h2>
+    <p class="reveal">Open to full-time VLSI roles in Design Verification, DFT, and FPGA Design — willing to relocate anywhere in the USA.</p>
+    <div class="contact-pills reveal">
+      <a class="contact-pill" href="mailto:manojkumarathukuri0609@gmail.com">manojkumarathukuri0609@gmail.com</a>
+      <a class="contact-pill" href="https://www.linkedin.com/in/manoj-kumar-athukuri-ab2056228" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span class="contact-pill">Cincinnati, OH</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Manoj Kumar Athukuri</p>
+</footer>
+
+<!-- Project modal -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <span class="cat-pill" id="modalCat"></span>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div class="modal-result" id="modalResult"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <ul class="modal-details" id="modalDetails"></ul>
+    <div class="modal-chips" id="modalChips"></div>
+    <button class="modal-close" id="modalClose">Close</button>
+  </div>
+</div>
+
+<!-- Resume modal -->
+<div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeName">
+  <div class="modal resume-modal">
+    <div class="resume-scroll">
+      <div class="resume-sheet" id="resumeSheet">
+        <h3 id="resumeName">Manoj Kumar Athukuri</h3>
+        <div class="resume-role">VLSI Design &amp; Verification Engineer · RTL · DFT · FPGA</div>
+        <div class="resume-contact">manojkumarathukuri0609@gmail.com · linkedin.com/in/manoj-kumar-athukuri-ab2056228 · Cincinnati, OH · Open to relocation anywhere in the USA</div>
+
+        <h4>Summary</h4>
+        <p>MEng graduate in Electrical Engineering from the University of Cincinnati looking for a full-time role in Design Verification, DFT, and FPGA Design. Capstone FIREFOX took a 4-bit dual-mode FIFO from Verilog RTL to GDSII with a SystemVerilog/UVM testbench reaching 100% functional and 98% code coverage, closing post-route timing at 476.19 MHz.</p>
+
+        <h4>Skills</h4>
+        <ul>
+          <li><strong>Languages:</strong> Verilog, SystemVerilog, VHDL, Python, C, C++</li>
+          <li><strong>Verification:</strong> UVM testbenches, Functional coverage, Constrained-random testing, Regression debug</li>
+          <li><strong>DFT:</strong> Scan insertion, 5-chain scan DFT, ATPG, Stuck-at fault coverage</li>
+          <li><strong>FPGA:</strong> Vivado flow, Quartus Prime, Cyclone V (DE10-Standard), FPGA prototyping</li>
+          <li><strong>Protocols:</strong> UART, SPI, I2C</li>
+          <li><strong>Tools &amp; Physical Design:</strong> Cadence Xcelium, Cadence Genus, Cadence Innovus, Synopsys Design Compiler, ModelSim, RTL-to-GDSII flow, Timing closure, Logic synthesis, FSM design, FIFO &amp; CDC design</li>
+          <li><strong>Currently Learning:</strong> SVA assertions, AXI protocol, PCIe basics, Formal verification, MBIST, JTAG, Tcl scripting, Perl scripting, Artix-7</li>
+        </ul>
+
+        <h4>Experience</h4>
+        <div class="r-head"><span class="r-title">Design Engineer (Contract) — Wesco, Hybrid</span><span class="r-date">Nov 2025 — Present</span></div>
+        <ul>
+          <li>Perform functional verification, simulation, and debugging of hardware designs; develop test plans and validation procedures.</li>
+          <li>Develop Python and C scripts to automate hardware testing, engineering data analysis, and validation workflows.</li>
+          <li>Analyze signal integrity, timing characteristics, and power distribution to improve hardware and system performance.</li>
+        </ul>
+        <div class="r-head"><span class="r-title">FPGA / ASIC RTL Design Engineer (Full-time) — HCLTech, India · On-site</span><span class="r-date">Apr 2023 — Jun 2024</span></div>
+        <ul>
+          <li>Verified RTL through simulation, waveform debugging, and regression testing; developed Verilog/SystemVerilog modules including pipelined datapaths, FSMs, and control logic.</li>
+          <li>Analyzed synthesis and timing reports to identify critical paths and improve logic implementation; supported CDC analysis and multi-clock design reviews.</li>
+          <li>Automated design checks and report processing with Python scripts; prototyped and integrated digital IP on FPGA for subsystem-level validation.</li>
+        </ul>
+
+        <h4>Projects</h4>
+        <div class="r-head"><span class="r-title">FIREFOX — 4-Bit Dual-Mode FIFO, RTL to GDSII (Main Project)</span><span class="r-date">University of Cincinnati · Aug–Dec 2024</span></div>
+        <ul>
+          <li>Synthesis at 1.8 ns (555.56 MHz) with Cadence Genus; post-route closure at 2.1 ns (476.19 MHz), +3 ps setup / +39 ps hold slack</li>
+          <li>Core area 250 × 249.66 µm at depth N=512; five scan chains and a 12-bit debug bus for DFT</li>
+          <li>SystemVerilog/UVM testbench with SVA: 100% functional and 98% code coverage</li>
+        </ul>
+        <div class="r-head"><span class="r-title">16-Bit NCL Adder on Cyclone V FPGA (Main Project)</span><span class="r-date">University of Cincinnati · Jan–Apr 2025</span></div>
+        <ul>
+          <li>Delay-insensitive Null Convention Logic adder with dual-rail encoding, fitted with Quartus Prime</li>
+          <li>Verified on hardware on the Intel Cyclone V DE10-Standard board</li>
+        </ul>
+        <div class="r-head"><span class="r-title">Asynchronous FIFO — CDC Design &amp; Verification (Side Project)</span><span class="r-date">University of Cincinnati · Jan–Mar 2025</span></div>
+        <ul>
+          <li>Depth-128 × 32-bit FIFO across 100 MHz write / 125 MHz read domains; Gray-code pointers through 2-flop synchronizers</li>
+          <li>Queue scoreboard and Gray-code monitor: 25,480 reads checked, 0 errors, 12/12 coverage bins across 10 seeds</li>
+        </ul>
+        <div class="r-head"><span class="r-title">32-Bit Floating-Point Multiplier (Side Project)</span><span class="r-date">Oct–Nov 2024</span></div>
+        <ul><li>Sign, exponent, and 24×24 mantissa datapath with normalization, rounding, and special-case handling</li></ul>
+        <h4>Education</h4>
+        <div class="r-head"><span class="r-title">MEng, Electrical Engineering — University of Cincinnati</span><span class="r-date">Aug 2024 – Apr 2026</span></div>
+        <div class="r-head"><span class="r-title">BTech, Electronics &amp; Communication — GITAM University</span><span class="r-date">Sep 2020 – Apr 2024</span></div>
+
+        <h4>Awards &amp; Certificates</h4>
+        <ul>
+          <li>Best Project Award, GITAM (Feb 2024)</li>
+          <li>Project Management Certificate, IBM (Aug 2023)</li>
+          <li>Python Programming, Open Weaver (2023) · IoT Foundations (2023) · RPA Workshop, GITAM (Sep 2022)</li>
+        </ul>
+        <div style="height:28px"></div>
+      </div>
+    </div>
+    <div class="resume-actions">
+      <button class="modal-close" id="resumeClose">Close</button>
+      <button class="btn-primary" id="downloadResume">Download Printable Resume</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Project data ---------- */
+  var projects = [
+    {
+      index:'01', category:'RTL Design', catClass:'cat-rtl', featured:true, tier:'Main Project',
+      meta:'University of Cincinnati · Aug–Dec 2024',
+      title:'FIREFOX — 4-Bit Dual-Mode FIFO, RTL to GDSII',
+      desc:'A complete ASIC flow for a 4-bit dual-mode FIFO: Verilog RTL, synthesis, scan DFT insertion, place-and-route, and timing closure.',
+      stats:[
+        {value:'476.19 MHz', label:'Post-route timing closure'},
+        {value:'100% / 98%', label:'Functional / code UVM coverage'},
+        {value:'5', label:'Scan chains'}
+      ],
+      result:'476.19 MHz post-route · 100% functional / 98% code UVM coverage',
+      chips:['Verilog','SystemVerilog','UVM','Genus','Innovus','Xcelium'],
+      details:[
+        'Synthesis at 1.8 ns (555.56 MHz) with Cadence Genus',
+        'Post-route timing closure at 2.1 ns (476.19 MHz), +3 ps setup and +39 ps hold slack',
+        'Core area 250 × 249.66 µm at depth N=512',
+        'Five scan chains inserted for DFT with a 12-bit debug bus',
+        'SystemVerilog/UVM testbench with SVA assertions reached 100% functional and 98% code coverage'
+      ]
+    },
+    {
+      index:'02', category:'FPGA & Embedded', catClass:'cat-fpga', featured:true, tier:'Main Project',
+      meta:'University of Cincinnati · Jan–Apr 2025',
+      title:'16-Bit NCL Adder on Cyclone V FPGA',
+      desc:'A 16-bit Null Convention Logic adder designed in Verilog, fitted with Quartus Prime, and verified on the Intel Cyclone V DE10-Standard FPGA board.',
+      stats:[
+        {value:'16-bit', label:'NCL adder width'},
+        {value:'Cyclone V', label:'DE10-Standard FPGA board'},
+        {value:'Dual-rail', label:'Null Convention Logic encoding'}
+      ],
+      result:'16-bit NCL adder · verified on Cyclone V DE10-Standard hardware',
+      chips:['Verilog','Quartus Prime','Cyclone V','NCL','FPGA Prototyping'],
+      details:[
+        'Delay-insensitive NCL design style with dual-rail encoding',
+        'Synthesized and fitted with Quartus Prime for the Cyclone V device',
+        'Verified on hardware on the DE10-Standard board',
+        'University of Cincinnati · Jan–Apr 2025'
+      ]
+    },
+    {
+      index:'03', category:'Verification', catClass:'cat-verification', tier:'Side Project',
+      meta:'University of Cincinnati · Jan–Mar 2025',
+      title:'Asynchronous FIFO — CDC Design & Verification',
+      desc:'A depth-128, 32-bit asynchronous FIFO moving data between 100 MHz write and 125 MHz read clock domains, verified with a queue scoreboard and Gray-code monitor.',
+      result:'25,480 reads checked · 0 errors · 12/12 coverage bins',
+      chips:['Verilog','CDC','Gray Code','Scoreboard','Functional Coverage'],
+      details:[
+        'Gray-code pointers cross both clock domains through 2-flop synchronizers, so only one bit changes per increment',
+        'Queue scoreboard checks every accepted write and read; full, overflow, underflow, wrap-around, concurrent traffic, and mid-traffic reset corner cases covered',
+        '10-seed regression: 25,780 writes and 25,480 reads checked with 0 errors and 12/12 functional coverage bins hit on every seed',
+        'Gray-code monitor reported 0 one-bit-change violations; bug injection was caught with 2,546 flagged errors',
+        'University of Cincinnati · Jan–Mar 2025'
+      ]
+    },
+    {
+      index:'04', category:'RTL Design', catClass:'cat-rtl', tier:'Side Project',
+      meta:'Oct–Nov 2024',
+      title:'32-Bit Floating-Point Multiplier',
+      desc:'A 32-bit floating-point multiplier datapath handling sign, exponent, and mantissa multiplication with normalization and rounding.',
+      result:'32-bit FP datapath · verified against directed vectors',
+      chips:['Verilog','Datapath Design','ModelSim'],
+      details:[
+        'Exponent addition with bias correction',
+        '24×24 mantissa multiplication and normalization',
+        'Rounding and special-case handling for zero and overflow'
+      ]
+    }
+  ];
+
+  var grid = document.getElementById('projectsGrid');
+  var lastTrigger = null;
+
+  function el(tag, cls, text){
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function renderProjects(filter){
+    grid.innerHTML = '';
+    projects.forEach(function(p, i){
+      if (filter !== 'All' && p.category !== filter) return;
+      var card = el('button', 'card project-card' + (p.featured ? ' project-card--featured' : ''));
+      card.type = 'button';
+      card.style.animationDelay = (i * 60) + 'ms';
+      card.setAttribute('aria-label', p.title + ' — view details');
+
+      var top = el('div', 'project-top');
+      var pills = el('div', 'project-pills');
+      pills.appendChild(el('span', 'cat-pill ' + p.catClass, p.category));
+      if (p.tier) pills.appendChild(el('span', 'tier-pill' + (p.tier === 'Main Project' ? ' tier-main' : ''), p.tier));
+      top.appendChild(pills);
+      top.appendChild(el('span', 'project-index', p.index));
+      card.appendChild(top);
+
+      card.appendChild(el('h3', null, p.title));
+      if (p.meta) card.appendChild(el('div', 'project-meta', p.meta));
+      card.appendChild(el('p', 'desc', p.desc));
+
+      if (p.stats) {
+        var stats = el('div', 'featured-stats');
+        p.stats.forEach(function(s){
+          var stat = el('div', 'featured-stat');
+          stat.appendChild(el('div', 'featured-stat-value', s.value));
+          stat.appendChild(el('div', 'featured-stat-label', s.label));
+          stats.appendChild(stat);
+        });
+        card.appendChild(stats);
+      }
+
+      var chips = el('div', 'project-chips');
+      p.chips.forEach(function(c){ chips.appendChild(el('span', 'chip', c)); });
+      card.appendChild(chips);
+
+      card.appendChild(el('div', 'project-result', p.result));
+
+      card.addEventListener('click', function(){ openProject(p, card); });
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- Project modal ---------- */
+  var projectModal = document.getElementById('projectModal');
+  var modalClose = document.getElementById('modalClose');
+
+  function openProject(p, trigger){
+    lastTrigger = trigger;
+    var cat = document.getElementById('modalCat');
+    cat.className = 'cat-pill ' + p.catClass;
+    cat.textContent = p.tier ? p.category + ' · ' + p.tier : p.category;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalMeta').textContent = p.meta || '';
+    document.getElementById('modalResult').textContent = p.result;
+    document.getElementById('modalDesc').textContent = p.desc;
+    var list = document.getElementById('modalDetails');
+    list.innerHTML = '';
+    p.details.forEach(function(d){ list.appendChild(el('li', null, d)); });
+    var chips = document.getElementById('modalChips');
+    chips.innerHTML = '';
+    p.chips.forEach(function(c){ chips.appendChild(el('span', 'chip', c)); });
+    projectModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+  function closeModal(backdrop){
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
+  }
+  modalClose.addEventListener('click', function(){ closeModal(projectModal); });
+  projectModal.addEventListener('click', function(e){ if (e.target === projectModal) closeModal(projectModal); });
+
+  /* ---------- Filters ---------- */
+  var filterPills = document.querySelectorAll('.filter-pill');
+  filterPills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      filterPills.forEach(function(x){ x.classList.remove('active'); });
+      pill.classList.add('active');
+      renderProjects(pill.getAttribute('data-filter'));
+    });
+  });
+  renderProjects('All');
+
+  /* ---------- Page navigation ---------- */
+  var pages = ['home','about','skills','projects','experience','education','awards'];
+  var navLinks = document.querySelectorAll('.nav-link');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var hamburger = document.getElementById('hamburger');
+
+  function showPage(name, push){
+    if (pages.indexOf(name) === -1) name = 'home';
+    pages.forEach(function(p){
+      document.getElementById('page-' + p).classList.toggle('active', p === name);
+    });
+    navLinks.forEach(function(link){
+      var isActive = link.getAttribute('data-page') === name;
+      link.classList.toggle('active', isActive);
+      if (isActive && link.closest('nav')) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    closeMenu();
+    window.scrollTo(0, 0);
+    if (push && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    }
+    observeReveals();
+  }
+  navLinks.forEach(function(link){
+    link.addEventListener('click', function(){ showPage(link.getAttribute('data-page'), true); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(btn){
+    btn.addEventListener('click', function(){ showPage(btn.getAttribute('data-goto'), true); });
+  });
+
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open menu');
+    if (!projectModal.classList.contains('open') && !resumeModal.classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }
+  hamburger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  document.getElementById('scrollCue').addEventListener('click', function(){
+    document.getElementById('metrics').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* ---------- Resume modal + printable download ---------- */
+  var resumeModal = document.getElementById('resumeModal');
+  var resumeClose = document.getElementById('resumeClose');
+  document.getElementById('openResume').addEventListener('click', function(e){
+    lastTrigger = e.currentTarget;
+    resumeModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    resumeClose.focus();
+  });
+  resumeClose.addEventListener('click', function(){ closeModal(resumeModal); });
+  resumeModal.addEventListener('click', function(e){ if (e.target === resumeModal) closeModal(resumeModal); });
+
+  document.getElementById('downloadResume').addEventListener('click', function(){
+    var sheet = document.getElementById('resumeSheet').innerHTML;
+    var doc = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+      '<title>Manoj Kumar Athukuri — Resume</title>' +
+      '<style>body{font-family:Manrope,Arial,sans-serif;color:#111;max-width:760px;margin:40px auto;padding:0 28px;line-height:1.6}' +
+      'h3{font-size:30px;font-weight:300;margin:0 0 4px}.resume-role{color:#2563eb;font-weight:600;font-size:15px}' +
+      '.resume-contact{color:#555;font-size:13px;margin-bottom:24px}h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:26px 0 10px}' +
+      'p,li{font-size:14px;color:#333}.r-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}' +
+      '.r-title{font-weight:600;font-size:15px}.r-date{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.08em}' +
+      '@media print{body{margin:0}}</style></head><body><div class="resume-sheet">' + sheet + '</div></body></html>';
+    var blob = new Blob([doc], { type:'text/html' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Manoj-Kumar-Athukuri-Resume.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  });
+
+  /* ---------- Keyboard ---------- */
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (projectModal.classList.contains('open')) closeModal(projectModal);
+      else if (resumeModal.classList.contains('open')) closeModal(resumeModal);
+      else if (mobileMenu.classList.contains('open')) closeMenu();
+    }
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var observer = null;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }
+  var revealTimer = null;
+  function observeReveals(){
+    var items = document.querySelectorAll('.page.active .reveal:not(.in), .contact .reveal:not(.in)');
+    items.forEach(function(item, i){
+      item.style.transitionDelay = (Math.min(i, 6) * 70) + 'ms';
+      if (observer) observer.observe(item);
+      else item.classList.add('in');
+    });
+    /* Safety: content must never stay hidden if scrolling/IO never fires
+       (full-page captures, embedded webviews). Reveal everything shortly
+       after the page settles; in-view items still animate via IO first. */
+    if (revealTimer) clearTimeout(revealTimer);
+    revealTimer = setTimeout(function(){
+      document.querySelectorAll('.page.active .reveal:not(.in), .contact .reveal:not(.in)')
+        .forEach(function(item){ item.style.transitionDelay = '0ms'; item.classList.add('in'); });
+    }, 1200);
+  }
+
+  /* ---------- Initial page from hash ---------- */
+  var initial = (window.location.hash || '').replace('#', '');
+  showPage(pages.indexOf(initial) !== -1 ? initial : 'home', false);
+})();
+</script>
+</body>
+</html>
