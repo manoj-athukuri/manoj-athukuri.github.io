@@ -477,13 +477,13 @@
       <div class="page-head">
         <p class="eyebrow reveal">Projects</p>
         <h1 class="reveal">Hardware I have built and proven.</h1>
-        <p class="page-intro reveal">FIREFOX is my main project. The Cyclone V FPGA adder is also a main project; the asynchronous FIFO verification and the floating-point multiplier are side projects. Click any card for details.</p>
+        <p class="page-intro reveal">FIREFOX is my main project. The Cyclone V FPGA adder is also a main project; the asynchronous FIFO verification and the smart home automation system are side projects. Click any card for details.</p>
       </div>
       <div class="filters reveal" role="group" aria-label="Filter projects">
         <button class="filter-pill active" data-filter="All">All (4)</button>
-        <button class="filter-pill" data-filter="RTL Design">RTL Design (2)</button>
+        <button class="filter-pill" data-filter="RTL Design">RTL Design (1)</button>
         <button class="filter-pill" data-filter="Verification">Verification (1)</button>
-        <button class="filter-pill" data-filter="FPGA &amp; Embedded">FPGA &amp; Embedded (1)</button>
+        <button class="filter-pill" data-filter="FPGA &amp; Embedded">FPGA &amp; Embedded (2)</button>
       </div>
       <div class="projects-grid" id="projectsGrid"></div>
     </div>
@@ -679,8 +679,11 @@
           <li>Depth-128 × 32-bit FIFO across 100 MHz write / 125 MHz read domains; Gray-code pointers through 2-flop synchronizers</li>
           <li>Queue scoreboard and Gray-code monitor: 25,480 reads checked, 0 errors, 12/12 coverage bins across 10 seeds</li>
         </ul>
-        <div class="r-head"><span class="r-title">32-Bit Floating-Point Multiplier (Side Project)</span><span class="r-date">Oct–Nov 2024</span></div>
-        <ul><li>Sign, exponent, and 24×24 mantissa datapath with normalization, rounding, and special-case handling</li></ul>
+        <div class="r-head"><span class="r-title">Smart Home Automation System using Arduino (Side Project)</span><span class="r-date">GITAM · Jan–Apr 2023</span></div>
+        <ul>
+          <li>Built a smart home automation system using Arduino Uno, Bluetooth module, and relay circuits to control lights and fans via a mobile app.</li>
+          <li>Implemented embedded C programming for real-time device control and tested the prototype for reliable operation.</li>
+        </ul>
         <h4>Education</h4>
         <div class="r-head"><span class="r-title">MEng, Electrical Engineering — University of Cincinnati</span><span class="r-date">Aug 2024 – Apr 2026</span></div>
         <div class="r-head"><span class="r-title">BTech, Electronics &amp; Communication — GITAM University</span><span class="r-date">Sep 2020 – Apr 2024</span></div>
@@ -763,16 +766,17 @@
       ]
     },
     {
-      index:'04', category:'RTL Design', catClass:'cat-rtl', tier:'Side Project',
-      meta:'Oct–Nov 2024',
-      title:'32-Bit Floating-Point Multiplier',
-      desc:'A 32-bit floating-point multiplier datapath handling sign, exponent, and mantissa multiplication with normalization and rounding.',
-      result:'32-bit FP datapath · verified against directed vectors',
-      chips:['Verilog','Datapath Design','ModelSim'],
+      index:'04', category:'FPGA & Embedded', catClass:'cat-fpga', tier:'Side Project',
+      meta:'GITAM · Jan–Apr 2023',
+      title:'Smart Home Automation System using Arduino',
+      desc:'Built a smart home automation system using Arduino Uno, Bluetooth module, and relay circuits to control lights and fans via a mobile app. Implemented embedded C programming for real-time device control and tested the prototype for reliable operation.',
+      result:'Arduino Uno · Bluetooth app control of lights and fans',
+      chips:['Arduino Uno','Bluetooth','Embedded C','Relay Circuits'],
       details:[
-        'Exponent addition with bias correction',
-        '24×24 mantissa multiplication and normalization',
-        'Rounding and special-case handling for zero and overflow'
+        'Arduino Uno + Bluetooth module + relay circuits to control lights and fans via a mobile app',
+        'Embedded C programming for real-time device control',
+        'Prototype tested for reliable operation',
+        'GITAM · Jan–Apr 2023'
       ]
     }
   ];
